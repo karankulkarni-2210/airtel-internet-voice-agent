@@ -22,5 +22,7 @@
 | D18 | R10, web call | Full ticket number and time; the readback was cut off and the time was not repeated | Not isolated | Live in v7 | **Voice pending** |
 | D19 | R10, web call | Recap should name the fault and end with the question; the fault was missing and the last question came alone | Not isolated | Live in v7 | Text chat: pass. **Voice pending** |
 | D20 | Text chat, v7, 23 Dec | One language per reply; one Hindi line, “करके बताइए”, appeared in an English chat | Example wording copied from the prompt (suspected) | None yet | **Open, minor** |
+| D21 | Text chat, v7, T04 and T05 | Second failed check should offer a person; she asked for the numbers a third time | Rule sat far from the counting rule (suspected) | Rule and exact line added next to it, v8 | Text chat: pass. **Voice pending** |
+| D22 | Text chat, v7, T04 | Readback should match; she said eight for the first digit, nine | Digit example added in v7 was probably copied (suspected) | Example replaced; never copy examples, v8 | Text chat, 2 runs: pass. **Voice pending** |
 
 Live defects are added after real calls. Failed runs stay in calls.csv.

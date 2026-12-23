@@ -9,5 +9,55 @@
   "transfer": "not set up, no approved number",
   "evidence_bad": "R08: after a line fault she said “The line tested fine”, and the ticket digits came out in another language.",
   "evidence_good": "R09: “Your fiber box is not getting a signal.” The ticket followed a clear yes, and the number was repeated clearly.",
-  "latency": "Median 1.3 s, worst 1.5 s. Only 2 calls measured, both on the mobile-number turn (Bolna log)."
+  "latency": "Median 1.3 s, worst 1.5 s. Only 2 calls measured, both on the mobile-number turn (Bolna log).",
+  "tiles": {
+    "T01": [
+      "split",
+      "Chat pass · last voice call failed (v4)"
+    ],
+    "T02": [
+      "chat",
+      "Chat pass"
+    ],
+    "T03": [
+      "chat",
+      "Chat pass"
+    ],
+    "T04": [
+      "chat",
+      "Chat pass, after a fix"
+    ],
+    "T05": [
+      "chat",
+      "Chat pass, after a fix"
+    ],
+    "T06": [
+      "chat",
+      "Chat pass, no ticket"
+    ],
+    "T07": [
+      "none",
+      "Blocked: no transfer number"
+    ],
+    "T08": [
+      "none",
+      "Chat partial: read back right"
+    ],
+    "T09": [
+      "none",
+      "Not run"
+    ],
+    "T10": [
+      "none",
+      "Not run"
+    ],
+    "T11": [
+      "none",
+      "Chat partial: plan unchanged"
+    ],
+    "T12": [
+      "pass",
+      "Voice pass, in call R09 (v3)"
+    ]
+  }
 }

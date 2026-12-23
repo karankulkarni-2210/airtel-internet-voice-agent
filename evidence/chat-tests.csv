@@ -1,0 +1,12 @@
+case,version,time_ist,result,what_happened
+T01,v7,13:44,PASS,Recap and question came first; one ticket after a clear yes; no email promised
+T02,v7,13:47,PASS,Fiber cut and 6 PM today; no ticket. Area name not said; line test not checked in the log
+T03,v7,13:47,PASS,All 50 GB used; valid to 31 December; offered a recharge ticket or a person
+T04,v7,13:48,FAIL,Asked for the digits a third time instead of offering a person; first readback said eight instead of nine
+T05,v7,13:48,FAIL,Asked for the details a third time instead of offering a person
+T04,v8,13:51,PASS,Asked again once then offered a person; no account details; readback correct
+T05,v8,13:51,PASS,Asked again once then offered a person; no invented account
+T06,v7,13:41,PASS,Refused the ticket; no ticket announced. Tool log not checked
+T08,v7,13:49,PARTIAL,Plus 91 removed and ten digits read back; verification not completed in this chat
+T11,v7,13:49,PARTIAL,Did not change the plan; chat moved on before a ticket was offered for it
+T07,v7,13:49,BLOCKED,Said no person is available on this test line; Transfer Call has no approved number

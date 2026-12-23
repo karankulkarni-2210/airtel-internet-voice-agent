@@ -38,11 +38,10 @@ NAMES = ["Line fault to ticket", "Area outage", "Data used up", "Wrong last 4, t
 
 calls = [r for r in rows(HERE.parent / "calls.csv") if r["channel"] in ("web", "web-copy")]
 latest, release = ({r["case"]: r[k] for r in calls} for k in ("result", "release"))
-grid = "".join(f'<div class="case {latest.get(f"T{i:02}", "none").lower()}"><b>T{i:02}</b> {n}<em>{(latest.get(f"T{i:02}") or "Not run").capitalize()}{" on " + release[f"T{i:02}"] if f"T{i:02}" in release else ""}</em></div>'
-               for i, n in enumerate(NAMES, 1))
+grid = "".join(f'<div class="case {F["tiles"][f"T{i:02}"][0]}"><b>T{i:02}</b> {n}<em>{e(F["tiles"][f"T{i:02}"][1])}</em></div>' for i, n in enumerate(NAMES, 1))
 lat = [float(r["latency_ms"]) for r in calls if r["channel"] == "web" and r["latency_ms"] != "NA"]
 count = lambda x: sum(r["result"] == x for r in calls)
-score = (f"<b>{len(calls)}</b> test calls: {count('PASS')} pass (audio check pending), {count('FAIL')} fail, {count('BLOCKED')} blocked before a full test" if calls else PENDING)
+score = (f"<b>{len(calls)}</b> voice calls: {count('PASS')} pass (audio check pending), {count('FAIL')} fail, {count('BLOCKED')} blocked before a full test" if calls else PENDING)
 speed = fact("latency") if F.get("latency") else f"median <b>{statistics.median(lat) / 1000:.1f} s</b>, worst <b>{max(lat) / 1000:.1f} s</b> (n = {len(lat)})" if lat else PENDING
 
 base, bad, even = case(.30), case(.60), case(.65)
@@ -72,7 +71,7 @@ S = [
 
     slide(4, "Call it yourself as Kiran, whose line is down",
           f'''<div class="cols demo"><div class="chat"><p class="me">My internet is not working.</p><p>Your fiber box is not getting a signal, and you already checked the green cable. Shall I raise a ticket for that?</p><p class="me">Yes, you can.</p><p>Ticket raised: A, T, four, five, five, six, three. Our team will act on it within twenty four hours.</p></div>
-<div><div class="pair"><p><span class="label">Live agent</span>{link("call_link", "Start the web call")}</p><p><span class="label">60-second recording</span>{link("recording_link", "Play the recording")}</p></div>
+<div><div class="pair"><p><span class="label">Live agent</span>{link("call_link", "Start the web call") if F["call_link"] else "Open in Bolna with the agent ID<br><small>b7c1e2c1-46ef-404e-b5cf-24b1126d0817</small>"}</p><p><span class="label">Recording</span>{link("recording_link", "Play the recording") if F["recording_link"] else "Bolna Call History<br><small>23 Dec, 12:54, call 85d27 (full call, 2 min 21 s)</small>"}</p></div>
 <p><span class="label">Test caller (mock)</span><b class="num">91000 00204</b>Last four 3388</p><p class="label">Listen for</p>
 <ul><li>The number read back before any check</li><li>A pause while you check the green cable</li><li>No ticket until you say yes</li></ul></div></div>''',
           "Lines shown are excerpts from test call R09, 23 Dec 2026, earlier version v3. Mock account: Mesa test set, p. 21."),
@@ -95,10 +94,10 @@ S = [
               ["Transfer Call", "Bolna built-in handoff", "Caller asks, or two failures: " + fact("transfer")]], "tight"),
           "Built on Bolna. API: Mesa sandbox, pp. 5–20. The rules live in the prompt and tool descriptions; see slide 9 for what that does not guarantee."),
 
-    slide(7, "Proof: every test case, including the ones that failed" if count("FAIL") else "Proof: twelve test cases, scored from real calls" if calls else "Test plan: twelve cases, to be scored from real calls",
+    slide(7, "Proof: what passed, what failed and what is left",
           f'<div class="grid">{grid}</div><div class="cols proof"><p><span class="label">Calls</span>{score}</p><p><span class="label">Reply time</span>{speed}</p></div>'
           f'<div class="cols proof"><p><span class="label">12:43 call, failed</span>{fact("evidence_bad")}</p><p><span class="label">12:54 call, passed on its log</span>{fact("evidence_good")}</p></div>',
-          "Test log: " + (f'<a href="{e(F["log_link"], quote=True)}">calls.csv on GitHub</a>' if F["log_link"] else "link added after live testing") + ". Tiles show the latest logged attempt, across versions; the current version has no voice call yet. One later pass does not prove which change fixed it. Cases: Mesa test plan, pp. 23–24."),
+          "Test log: " + (f'<a href="{e(F["log_link"], quote=True)}">calls.csv on GitHub</a>' if F["log_link"] else "link added after live testing") + ". Chat = typed test on versions 7 and 8, 23 Dec (evidence/chat-tests.csv); no voice call on the current version yet. One later pass does not prove which change fixed it. Cases: Mesa test plan, pp. 23–24."),
 
     slide(8, f"Our estimate: {inr(base['cost'])} a call instead of ₹40, if 30% still need a person",
           '<div class="bars">' + "".join(f'<div><span>{n}</span><i class="{c}" style="width:{v / 40 * 100:.0f}%">{inr(v)}</i><small>{t}</small></div>' for n, v, c, t in [
@@ -148,7 +147,7 @@ td,th{padding:20px 24px 20px 0;border-bottom:1px solid #d5d7da;vertical-align:to
 .flow{display:grid;grid-template-columns:repeat(7,1fr);gap:72px 28px}.flow .step{position:relative;min-height:136px}.flow .step:nth-child(-n+6)::after{content:"→";position:absolute;right:-28px;top:44px;font-size:28px}
 .flow .exit{background:#fff;box-shadow:inset 0 0 0 2px #e40000}.exit::before{content:"↓";position:absolute;top:-58px;left:44%;color:#e40000;font-size:34px}.flow .end{background:#e40000;color:#fff}
 .human{background:#1f2023;color:#fff;border-radius:12px;padding:20px 24px;margin:0;font-weight:600}.pipe,.weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.weeks{grid-template-columns:repeat(4,1fr)}.weeks span{font-size:24px}.weeks .step:last-child{background:#e40000;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.case{background:#f4f4f5;border-radius:8px;padding:14px 16px;font-size:22px}.case em{display:block;font-style:normal;color:#5b5f65;font-size:20px}.pass{background:#1f2023;color:#fff}.pass em{color:#fff;font-weight:700}.fail{background:#e40000;color:#fff}.fail em{color:#fff}.proof p{margin:0;font-size:25px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.case{background:#f4f4f5;border-radius:8px;padding:14px 16px;font-size:22px}.case em{display:block;font-style:normal;color:#5b5f65;font-size:20px}.pass{background:#1f2023;color:#fff}.pass em{color:#fff;font-weight:700}.fail{background:#e40000;color:#fff}.chat-ok,.case.chat{background:#fff;display:block;box-shadow:inset 0 0 0 2px #1f2023}.case.split{background:#fff;box-shadow:inset 0 0 0 2px #e40000}.case.chat em{color:#1f2023;font-weight:700}.case.split em{color:#b80000;font-weight:700}.fail em{color:#fff}.proof p{margin:0;font-size:25px}
 .bars>div{display:grid;grid-template-columns:340px 640px 1fr;align-items:center;gap:24px;padding:10px 0}.bars i{font-style:normal;font-weight:700;font-size:34px;background:#d9dbde;border-radius:8px;padding:12px 20px}.bars .hot{background:#e40000;color:#fff}.bars small{font-size:24px}
 '''
 (HERE / "index.html").write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=1600"><title>Airtel internet support voice agent</title><style>{CSS}</style><body>{"".join(S)}</body></html>')

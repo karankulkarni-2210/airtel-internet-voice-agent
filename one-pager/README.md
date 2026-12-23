@@ -10,7 +10,7 @@ Karan V Kulkarni · Mesa School case study · mock data, not affiliated with Air
 | Pitch deck | [deck.pdf](../pitch/deck.pdf) |
 | Prompt | [Bolna.txt](../Bolna.txt) |
 | Tool JSON | [tools/](../tools); live ticket tool, which also asks for the caller's yes: [raise_ticket-live.json](raise_ticket-live.json) |
-| Eval set and test log | [eval.csv](../eval.csv), [calls.csv](../calls.csv), [evidence](../evidence/index.md) |
+| Eval set and test log | [eval.csv](../eval.csv), [calls.csv](../calls.csv), [text chat tests](../evidence/chat-tests.csv), [evidence](../evidence/index.md) |
 
 **Latency:** median 1.3 s, worst 1.5 s on the mobile-number turn (2 calls, Bolna log). **Cost per call:** ₹26 against ₹40 for a person (both estimates; formula in [model.csv](../pitch/model.csv)). Real test calls cost about ₹5.3 (R08, charged) and ₹8.5 (R03, Bolna’s breakdown) a minute at ₹90 to the dollar, not the ₹4 assumed. That puts a call at about ₹30 to ₹39.5.
 
