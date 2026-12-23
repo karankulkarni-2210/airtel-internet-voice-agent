@@ -2,11 +2,11 @@
   "section": "A",
   "call_link": "",
   "recording_link": "",
-  "log_link": "",
+  "log_link": "https://github.com/karankulkarni-2210/airtel-internet-voice-agent/blob/main/calls.csv",
   "stt": "Deepgram nova-3",
   "llm": "OpenAI gpt-5.4-mini",
   "tts": "ElevenLabs Turbo v2.5, Anika (female, both languages)",
-  "transfer": "",
-  "evidence_bad": "",
-  "evidence_good": ""
+  "transfer": "not set up, no approved number",
+  "evidence_bad": "R08: after a line fault she said “The line tested fine”, and the ticket digits came out in another language.",
+  "evidence_good": "R09: “Your fiber box is not getting a signal.” The ticket followed a clear yes, and the number was repeated clearly."
 }

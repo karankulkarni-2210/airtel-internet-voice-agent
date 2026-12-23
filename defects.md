@@ -12,7 +12,8 @@
 | D8 | R03, web call | Expected a clean line; heard background noise | Ambient noise was set to office-ambience | Set to None | R08, Karan by ear: pass |
 | D9 | R04, R05 | Expected the female voice; a man answered | Newer settings were overwritten by older ones, most likely from a stale Safari tab | Settings restored; reload Safari after every change and never save there | R08, Karan by ear: pass |
 | D10 | R06, R07 | Call should continue after the greeting; it dropped after 11 s | Bolna's Syl speech service had a connection error | Hindi speech to text moved to Deepgram nova-3 | R08: pass, call stayed connected |
-| D11 | R08, web call | Ticket number should be clear; digits were spoken in another language | Bare numerals sent one at a time to a multilingual voice | Digits always written as English words | Text chat, 23 Dec: pass. Voice pending |
-| D12 | R08, web call | Recap should name the fault; it said the line tested fine | No rule tying the recap to the line test result | Recap must match the latest line test | Text chat, 23 Dec: pass. Voice pending |
+| D11 | R08, web call | Ticket number should be clear; digits were spoken in another language | Bare numerals sent one at a time to a multilingual voice | Digits always written as English words | R09: pass |
+| D12 | R08, web call | Recap should name the fault; it said the line tested fine | No rule tying the recap to the line test result | Recap must match the latest line test | R09: pass |
+| D13 | R09, web call | "Connected good... not working" should mean still down; she briefly said the internet was working | Speech was split and misheard, and one part was read as success | Not changed, to keep the passing version live. Next: only a clear "it works now" counts as success | Open |
 
 Live defects are added after real calls. Failed runs stay in calls.csv.
