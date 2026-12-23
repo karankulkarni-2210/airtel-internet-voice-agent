@@ -105,8 +105,8 @@ S = [
               ["60% (weak case)", inr(bad["cost"]), inr(bad["saving"]), pay(bad)],
               ["65% (break-even)", inr(even["cost"]), inr(even["saving"]), pay(even)]], "money")
           + '<p>Cost per call = AI call (3 min × ₹4) + share handed over × ₹40 + ₹4,000 upkeep ÷ 2,000 calls. Setup is ₹28,000.</p>'
-          + '<p class="note">If two in three calls still need a person, do not roll this out.</p>',
-          "Every input and result on this slide is an estimate. For comparison, Bolna’s docs list $0.04–0.06 a minute (read 22 Dec 2026)."),
+          + '<p class="note">If two in three calls still need a person, do not roll this out. One test call (R03) cost about ₹8.5 a minute at ₹90 to the dollar, not ₹4. At that rate a call costs about ₹39.5, so the saving almost disappears. Voice was 55% of it, so a cheaper voice comes first.</p>',
+          "Except the R03 cost, which comes from Bolna’s call breakdown, every number here is an estimate. For comparison, Bolna’s docs list $0.04–0.06 a minute (read 22 Dec 2026)."),
 
     slide(9, "Three ways this could hurt a customer, and how we stop each one",
           table(["Risk", "Prevent", "Detect", "Recover"], [

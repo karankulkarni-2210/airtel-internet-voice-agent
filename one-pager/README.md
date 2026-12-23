@@ -12,7 +12,7 @@ Karan V Kulkarni · Mesa School case study · mock data, not affiliated with Air
 | Tool JSON | [tools/](../tools) |
 | Eval set and test log | [eval.csv](../eval.csv), [calls.csv](../calls.csv), [evidence](../evidence/index.md) |
 
-**Latency:** pending live calls. **Cost per call:** ₹26 against ₹40 for a person (both estimates; formula in [model.csv](../pitch/model.csv)).
+**Latency:** not measured yet. **Cost per call:** ₹26 against ₹40 for a person (both estimates; formula in [model.csv](../pitch/model.csv)). One real test call (R03) cost about ₹8.5 a minute at ₹90 to the dollar, not the ₹4 assumed. At that rate a call costs about ₹39.5, so the saving almost disappears.
 
 **Never does:** raise a ticket without verification and a fresh, clear yes.
 **Known limit:** in this build that rule lives in the prompt and tool descriptions. The mock API cannot check consent. A real launch needs the server to refuse tickets without it.
