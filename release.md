@@ -4,7 +4,8 @@
 |---|---|
 | Tool templates, eval set, local rules tests | Pass, offline |
 | Bolna agent, voice, tools | Saved and checked after reload; all four tools answered on R09 |
-| T01 full call | Pass on R09, after fails on R03 and R08 |
+| T01 full call | Failed on R03, R08 and the latest, R10 (v4). Passed on its log on R09 (v3); audio not confirmed. No voice call on the live version, v6 |
+| Ticket only after a clear yes | **Open:** failed in two text chats |
 | T02-T12 on web calls | Not run as separate calls |
 | Transfer to a person | Not set up |
 | Signed-out link, recording | Not checked |

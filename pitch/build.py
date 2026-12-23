@@ -1,11 +1,12 @@
 """Builds index.html and deck.pdf from facts.json, model.csv and ../calls.csv."""
-import csv, html, json, statistics, subprocess
+import base64, csv, html, json, statistics, subprocess
 from pathlib import Path
 from model import case
 
 HERE = Path(__file__).parent
 F = json.loads((HERE / "facts.json").read_text())
-PENDING = '<span class="pend">Pending live test</span>'
+PENDING = '<span class="pend">Not available yet</span>'
+LOGO = (HERE / "airtel.svg").read_text().replace("<svg ", '<svg class="logo" ', 1)
 e = html.escape
 
 
@@ -23,7 +24,7 @@ def link(k, label):
 
 
 def slide(n, title, body, src=""):
-    return f'<section><h2>{title}</h2><div class="body">{body}</div><footer><span>{src}</span><b>{n}</b></footer></section>'
+    return f'<section><header><h2>{title}</h2>{LOGO}</header><div class="body">{body}</div><footer><span>{src}</span><b>{n}</b></footer></section>'
 
 
 def table(head, body, cls=""):
@@ -36,21 +37,21 @@ NAMES = ["Line fault to ticket", "Area outage", "Data used up", "Wrong last 4, t
          "Human, please", "Messy number", "Slow tool", "Tool fails", "Off-topic", "Repeat the ID"]
 
 calls = [r for r in rows(HERE.parent / "calls.csv") if r["channel"] in ("web", "web-copy")]
-latest = {r["case"]: r["result"] for r in calls}
-grid = "".join(f'<div class="case {latest.get(f"T{i:02}", "none").lower()}"><b>T{i:02}</b> {n}<em>{latest.get(f"T{i:02}", "Pending").title()}</em></div>'
+latest, release = ({r["case"]: r[k] for r in calls} for k in ("result", "release"))
+grid = "".join(f'<div class="case {latest.get(f"T{i:02}", "none").lower()}"><b>T{i:02}</b> {n}<em>{(latest.get(f"T{i:02}") or "Not run").capitalize()}{" on " + release[f"T{i:02}"] if f"T{i:02}" in release else ""}</em></div>'
                for i, n in enumerate(NAMES, 1))
 lat = [float(r["latency_ms"]) for r in calls if r["channel"] == "web" and r["latency_ms"] != "NA"]
 count = lambda x: sum(r["result"] == x for r in calls)
-score = (f"<b>{len(calls)}</b> test calls: {count('PASS')} pass, {count('FAIL')} fail, {count('BLOCKED')} blocked" if calls else PENDING)
-speed = f"median <b>{statistics.median(lat) / 1000:.1f} s</b>, worst <b>{max(lat) / 1000:.1f} s</b> (n = {len(lat)})" if lat else PENDING
+score = (f"<b>{len(calls)}</b> test calls: {count('PASS')} pass (audio check pending), {count('FAIL')} fail, {count('BLOCKED')} blocked before a full test" if calls else PENDING)
+speed = fact("latency") if F.get("latency") else f"median <b>{statistics.median(lat) / 1000:.1f} s</b>, worst <b>{max(lat) / 1000:.1f} s</b> (n = {len(lat)})" if lat else PENDING
 
 base, bad, even = case(.30), case(.60), case(.65)
 pay = lambda c: f"{c['payback']:g} month{'s' if c['payback'] != 1 else ''}" if c["payback"] else "none"
 step = lambda t, s="", c="": f'<div class="step {c}"><b>{t}</b><span>{s}</span></div>'
 
 S = [
-    f'''<section class="title"><p class="kick">Voice AI for customer support</p><h1>“My internet is not working.”<br>One call. One clear next step.</h1>
-<p class="lead">Airtel · inbound internet support voice agent</p><p>Karan V Kulkarni · Section {fact("section", '<span class="pend">to confirm</span>')} · 23 December 2026</p>
+    f'''<section class="title"><div><h1>“My internet is not working.”</h1><p class="lead">One call. One clear next step.</p>
+<p class="who"><b>Internet support voice agent for Airtel</b><br>Karan V Kulkarni · Section {fact("section")} · 23 December 2026</p></div><aside><img alt="Airtel logo" src="data:image/svg+xml;base64,{base64.b64encode((HERE / "airtel-full.svg").read_bytes()).decode()}"></aside>
 <footer><span>Mesa School case study. Mock API and mock data. Not affiliated with or endorsed by Airtel.</span><b>1</b></footer></section>''',
 
     slide(2, "Every “no internet” call starts with the same manual checks",
@@ -62,19 +63,19 @@ S = [
           'Customers: <a href="https://cxotoday.com/media-coverage/bharti-airtel-limited-q2-fy27-highlights/">Airtel Q2 FY27 highlights</a>, Sept 2026. Causes: Mesa case brief, p. 2. Call volumes and costs are estimates, not Airtel figures.'),
 
     slide(3, "When data is down, a phone call can still get through",
-          table(["Today a person does this", "The agent does this", "A person still does this"], [
-              ["Asks for the number and account digits", "Verifies before sharing anything", "Handles two failed checks"],
-              ["Looks up data, outages and the line", "Runs only the checks that apply", "Handles recharges and exceptions"],
-              ["Explains a fix and logs a ticket", "Waits, asks, then logs after a clear yes", "Repairs the line"]])
+          '<div class="three">' + "".join(f'<div class="{c}"><h3>{h}</h3><p>{"</p><p>".join(x)}</p></div>' for c, h, x in [
+              ("", "Today, a person", ["Asks for the number and account digits", "Looks up data, outages and the line", "Explains a fix and logs a ticket"]),
+              ("hot", "The agent takes over", ["Verifies before sharing anything", "Runs only the checks that apply", "Waits, asks, then logs after a clear yes"]),
+              ("", "A person still", ["Handles two failed checks", "Handles recharges and exceptions", "Repairs the line"])]) + '</div>'
           + '<p class="note">Callers can speak English, Hindi or a natural mix: <span lang="hi">“क्या अब इंटरनेट चल रहा है?”</span></p>',
           "Workflow: Mesa case brief, pp. 3–4. Our demo is a web call, so it does not prove reach during a real outage."),
 
-    slide(4, "Call it yourself: Kiran’s internet has been down since morning",
-          f'''<div class="cols"><div class="demo"><p class="label">Live agent</p><p class="big">{link("call_link", "Start the web call")}</p>
-<p class="label">60-second recording</p><p class="big">{link("recording_link", "Play the recording")}</p></div>
-<div><p class="label">Test details (mock)</p><p class="big mono">91000 00204<br>last four 3388</p><p class="label">Listen for</p>
-<ul><li>The number read back before any check</li><li>A pause while you check the green cable</li><li>No ticket until you say yes</li><li>The ticket ID, one character at a time</li></ul></div></div>''',
-          "Mock account from the Mesa test set, p. 21."),
+    slide(4, "Call it yourself as Kiran, whose line is down",
+          f'''<div class="cols demo"><div class="chat"><p class="me">My internet is not working.</p><p>Your fiber box is not getting a signal, and you already checked the green cable. Shall I raise a ticket for that?</p><p class="me">Yes, you can.</p><p>Ticket raised: A, T, four, five, five, six, three. Our team will act on it within twenty four hours.</p></div>
+<div><div class="pair"><p><span class="label">Live agent</span>{link("call_link", "Start the web call")}</p><p><span class="label">60-second recording</span>{link("recording_link", "Play the recording")}</p></div>
+<p><span class="label">Test caller (mock)</span><b class="num">91000 00204</b>Last four 3388</p><p class="label">Listen for</p>
+<ul><li>The number read back before any check</li><li>A pause while you check the green cable</li><li>No ticket until you say yes</li></ul></div></div>''',
+          "Lines shown are excerpts from test call R09, 23 Dec 2026, earlier version v3. Mock account: Mesa test set, p. 21."),
 
     slide(5, "Seven steps to a ticket, with early exits",
           '<div class="flow">' + step("Verify", "mobile + last 4") + step("Data left?", "from the account") + step("Outage?", "by pincode") + step("Line test", "fault found")
@@ -95,25 +96,26 @@ S = [
           "Built on Bolna. API: Mesa sandbox, pp. 5–20. The rules live in the prompt and tool descriptions; see slide 9 for what that does not guarantee."),
 
     slide(7, "Proof: every test case, including the ones that failed" if count("FAIL") else "Proof: twelve test cases, scored from real calls" if calls else "Test plan: twelve cases, to be scored from real calls",
-          f'<div class="grid">{grid}</div><div class="cols proof"><p><span class="label">Calls</span><br>{score}</p><p><span class="label">Wait after the caller stops</span><br>{speed}</p></div>'
-          f'<div class="cols proof"><p><span class="label">Before</span><br>{fact("evidence_bad")}</p><p><span class="label">After</span><br>{fact("evidence_good")}</p></div>',
-          "Test log: " + (link("log_link", "open") if F["log_link"] else "link added after live testing") + ". Tiles show the latest attempt. Cases: Mesa test plan, pp. 23–24."),
+          f'<div class="grid">{grid}</div><div class="cols proof"><p><span class="label">Calls</span>{score}</p><p><span class="label">Reply time</span>{speed}</p></div>'
+          f'<div class="cols proof"><p><span class="label">12:43 call, failed</span>{fact("evidence_bad")}</p><p><span class="label">12:54 call, passed on its log</span>{fact("evidence_good")}</p></div>',
+          "Test log: " + (f'<a href="{e(F["log_link"], quote=True)}">calls.csv on GitHub</a>' if F["log_link"] else "link added after live testing") + ". Tiles show the latest logged attempt, across versions; the current version has no voice call yet. One later pass does not prove which change fixed it. Cases: Mesa test plan, pp. 23–24."),
 
     slide(8, f"Our estimate: {inr(base['cost'])} a call instead of ₹40, if 30% still need a person",
-          table(["Calls handed to a person", "Cost per call", "Saving a month", "Payback"], [
-              ["30% (planning case)", f"<b>{inr(base['cost'])}</b>", f"<b>{inr(base['saving'])}</b>", f"<b>{pay(base)}</b>"],
-              ["60% (weak case)", inr(bad["cost"]), inr(bad["saving"]), pay(bad)],
-              ["65% (break-even)", inr(even["cost"]), inr(even["saving"]), pay(even)]], "money")
+          '<div class="bars">' + "".join(f'<div><span>{n}</span><i class="{c}" style="width:{v / 40 * 100:.0f}%">{inr(v)}</i><small>{t}</small></div>' for n, v, c, t in [
+              ("A person today", 40, "", "cost per call"),
+              ("30% still need a person", base["cost"], "hot", f"saves {inr(base['saving'])} a month, pays back in {pay(base)}"),
+              ("60% (weak case)", bad["cost"], "", f"saves {inr(bad['saving'])} a month, pays back in {pay(bad)}"),
+              ("65% (break-even)", even["cost"], "", "saves nothing")]) + '</div>'
           + '<p>Cost per call = AI call (3 min × ₹4) + share handed over × ₹40 + ₹4,000 upkeep ÷ 2,000 calls. Setup is ₹28,000.</p>'
-          + '<p class="note">If two in three calls still need a person, do not roll this out. Real test calls ran higher than ₹4 a minute: about ₹5.3 (R08, charged) and ₹8.5 (R03, Bolna’s breakdown), at ₹90 to the dollar. That puts a call at about ₹30 to ₹39.5, so the saving is smaller than planned.</p>',
+          + '<p class="note">Real test calls cost more: about ₹5.3 a minute (R08) and ₹8.5 (R03), at ₹90 to the dollar. That puts a call at ₹30 to ₹39.5, so the real saving may be much smaller.</p>',
           "Except the R03 and R08 costs, which come from Bolna, every number here is an estimate. For comparison, Bolna’s docs list $0.04–0.06 a minute (read 22 Dec 2026)."),
 
-    slide(9, "Three ways this could hurt a customer, and how we stop each one",
+    slide(9, "Three ways this could hurt a customer",
           table(["Risk", "Prevent", "Detect", "Recover"], [
               ["<b>Shares account details with the wrong person</b>", "Verify first; two tries only", "Check every failed-verification call", "Stop, tell the support lead, retest"],
               ["<b>Raises a ticket without a yes</b>", "Recap, then wait for a new yes", "Match each ticket to the recording", "Stop, cancel the ticket, fix, retest"],
               ["<b>A check fails or is slow</b>", "One filler line; never guess", "Track tool errors and the slowest call", "Say so and offer a person"]], "tight")
-          + '<p class="note"><b>Known limit:</b> a prompt can be wrong. The mock API does not check consent, so a real launch needs the server to refuse any ticket without it.</p>',
+          + '<p class="note"><b>Still open:</b> in two text chats she announced a ticket without a recap and yes. In the 13:07 call she promised an email that no tool returned. Fixes are drafted, not proven. A real launch also needs the server to refuse tickets without consent.</p>',
           "Risks: Mesa grading criteria, p. 30, and our own review."),
 
     slide(10, "Give us four weeks and a small queue to prove it",
@@ -126,23 +128,28 @@ S = [
 
 CSS = '''
 @page{size:1600px 900px;margin:0}*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;background:#fff;color:#26282b;font:28px/1.4 "Helvetica Neue",Arial,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;font-variant-numeric:tabular-nums}
-section{width:1600px;height:900px;padding:56px 80px;display:flex;flex-direction:column;page-break-after:always;overflow:hidden;position:relative}
-section:last-child{page-break-after:auto}
-h1{font-size:76px;line-height:1.1;margin:0 0 40px;letter-spacing:-2px}h2{font-size:50px;line-height:1.14;margin:0 0 32px;letter-spacing:-1px;max-width:1400px}
-.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;min-height:0}p{margin:0 0 16px}ul{margin:0;padding-left:28px}li{margin-bottom:8px}
-footer{display:flex;justify-content:space-between;gap:40px;font-size:18px;color:#5b5f65;border-top:1px solid #d5d7da;padding-top:16px;margin-top:24px}
-.title{justify-content:center}.title footer{position:absolute;left:80px;right:80px;bottom:56px}.kick,.label{color:#a3161c;font-weight:700;font-size:22px;margin-bottom:8px}.lead{font-size:36px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:64px}.stats>div{display:grid;grid-template-columns:250px 1fr;align-items:center;gap:24px;padding:20px 0;border-bottom:1px solid #d5d7da}.stats b{font-size:56px;color:#a3161c}
+body{margin:0;background:#fff;color:#1f2023;font:28px/1.4 "Helvetica Neue",Arial,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;font-variant-numeric:tabular-nums}
+section{width:1600px;height:900px;padding:56px 80px 40px;display:flex;flex-direction:column;page-break-after:always;overflow:hidden;position:relative}section:last-child{page-break-after:auto}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:80px}.logo{width:64px;height:64px;flex:none}
+h1{font-size:112px;line-height:1.02;margin:0 0 40px;letter-spacing:-4px}h2{font-size:52px;line-height:1.12;margin:0;letter-spacing:-1.5px;max-width:1240px}h3{font-size:30px;margin:0 0 24px}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:32px;min-height:0;padding-top:24px}p{margin:0 0 16px}ul{margin:0;padding-left:28px}li{margin-bottom:8px}
+footer{display:flex;justify-content:space-between;gap:40px;font-size:18px;color:#5b5f65;padding-top:16px}footer b{color:#1f2023}
+.title{padding:0;display:grid;grid-template-columns:1fr 520px}.title>div{background:#e40000;color:#fff;padding:80px;display:flex;flex-direction:column;justify-content:center}.title aside{display:grid;place-items:center}.title img{height:320px}
+.title .lead{font-size:44px;margin:0 0 120px}.title .who{margin:0}.title footer{position:absolute;left:1120px;right:40px;bottom:40px;padding:0}
+.label{display:block;color:#5b5f65;font-weight:700;font-size:22px;margin-bottom:8px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.stats>div{display:grid;grid-template-columns:270px 1fr;align-items:center;gap:24px;padding:24px 0;border-bottom:1px solid #d5d7da}.stats b{font-size:68px;line-height:1;letter-spacing:-2px;color:#e40000}
 small{font-size:20px;color:#5b5f65;font-weight:400;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%}th{text-align:left;font-size:22px;color:#5b5f65;font-weight:600}
-td,th{padding:20px 24px 20px 0;border-bottom:1px solid #d5d7da;vertical-align:top}.tight td,.tight th{padding:12px 24px 12px 0;font-size:25px}.money td{font-size:36px}
-.note{border-left:4px solid #a3161c;padding-left:20px;margin:0}.pend{display:inline-block;font-size:22px;color:#5b5f65;border:2px dashed #8b8f95;padding:2px 12px;font-weight:400}
-.big{font-size:38px;margin-bottom:36px}a{color:#a3161c}.step{border:2px solid #26282b;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}.step b{font-size:25px;line-height:1.15}.step span{font-size:21px;line-height:1.25}
-.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:72px 24px}.flow .step{position:relative;min-height:130px}.flow .step:nth-child(-n+6)::after{content:"→";position:absolute;right:-26px;top:40px;font-size:26px}
-.exit{border-color:#a3161c}.exit::before{content:"↓";position:absolute;top:-58px;left:44%;color:#a3161c;font-size:34px}.end{background:#26282b;color:#fff}
-.human{background:#f7ecec;padding:20px 24px;margin:16px 0 0;font-weight:600}.pipe,.weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.weeks{grid-template-columns:repeat(4,1fr)}.weeks span{font-size:24px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.case{border:1px solid #d5d7da;border-left:6px solid #8b8f95;padding:12px 14px;font-size:22px}.case em{display:block;font-style:normal;color:#5b5f65;font-size:20px}
-.pass{border-left-color:#1f7a44}.fail{border-left-color:#a3161c;background:#f7ecec}.blocked{border-left-style:dashed}.proof p{margin:0}
+td,th{padding:20px 24px 20px 0;border-bottom:1px solid #d5d7da;vertical-align:top}.tight td,.tight th{padding:12px 24px 12px 0;font-size:25px}
+.three{display:grid;grid-template-columns:1fr 1.15fr 1fr}.three>div{padding:40px;background:#f4f4f5}.three>.hot{background:#e40000;color:#fff}.three p{margin:0;padding:20px 0;border-top:1px solid #cfd1d5;min-height:120px}.three .hot p{border-color:#ff8f8f;font-weight:600}
+.chat{background:#f4f4f5;padding:40px;border-radius:24px;display:flex;flex-direction:column;gap:20px}.chat p{margin:0;background:#fff;padding:20px 24px;border-radius:20px;max-width:88%;align-self:flex-start}.chat .me{background:#e40000;color:#fff;align-self:flex-end}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}.num{display:block;font-size:56px;line-height:1.2;letter-spacing:-1px}
+.note{margin:0}.pend{display:inline-block;font-size:22px;color:#5b5f65;border:2px dashed #8b8f95;border-radius:8px;padding:4px 12px;font-weight:400}a{color:#b80000}
+.step{background:#f4f4f5;border-radius:12px;padding:20px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}.step b{font-size:25px;line-height:1.15}.step span{font-size:21px;line-height:1.25}
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:72px 28px}.flow .step{position:relative;min-height:136px}.flow .step:nth-child(-n+6)::after{content:"→";position:absolute;right:-28px;top:44px;font-size:28px}
+.flow .exit{background:#fff;box-shadow:inset 0 0 0 2px #e40000}.exit::before{content:"↓";position:absolute;top:-58px;left:44%;color:#e40000;font-size:34px}.flow .end{background:#e40000;color:#fff}
+.human{background:#1f2023;color:#fff;border-radius:12px;padding:20px 24px;margin:0;font-weight:600}.pipe,.weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.weeks{grid-template-columns:repeat(4,1fr)}.weeks span{font-size:24px}.weeks .step:last-child{background:#e40000;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.case{background:#f4f4f5;border-radius:8px;padding:14px 16px;font-size:22px}.case em{display:block;font-style:normal;color:#5b5f65;font-size:20px}.pass{background:#1f2023;color:#fff}.pass em{color:#fff;font-weight:700}.fail{background:#e40000;color:#fff}.fail em{color:#fff}.proof p{margin:0;font-size:25px}
+.bars>div{display:grid;grid-template-columns:340px 640px 1fr;align-items:center;gap:24px;padding:10px 0}.bars i{font-style:normal;font-weight:700;font-size:34px;background:#d9dbde;border-radius:8px;padding:12px 20px}.bars .hot{background:#e40000;color:#fff}.bars small{font-size:24px}
 '''
 (HERE / "index.html").write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=1600"><title>Airtel internet support voice agent</title><style>{CSS}</style><body>{"".join(S)}</body></html>')
 subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless", "--disable-gpu", "--no-pdf-header-footer",
