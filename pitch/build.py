@@ -115,7 +115,7 @@ S = [
               ["<b>Shares account details with the wrong person</b>", "Verify first; two tries only", "Check every failed-verification call", "Stop, tell the support lead, retest"],
               ["<b>Raises a ticket without a yes</b>", "Recap, then wait for a new yes", "Match each ticket to the recording", "Stop, cancel the ticket, fix, retest"],
               ["<b>A check fails or is slow</b>", "One filler line; never guess", "Track tool errors and the slowest call", "Say so and offer a person"]], "tight")
-          + '<p class="note"><b>Still open:</b> in two text chats she announced a ticket without a recap and yes. In the 13:07 call she promised an email that no tool returned. Fixes are drafted, not proven. A real launch also needs the server to refuse tickets without consent.</p>',
+          + '<p class="note"><b>Found and fixed, voice retest pending:</b> two text chats gave a ticket without a recap and yes, and the 13:07 call promised an email. Both fixes are live and passed text chat on 23 Dec. A real launch also needs the server to refuse tickets without consent.</p>',
           "Risks: Mesa grading criteria, p. 30, and our own review."),
 
     slide(10, "Give us four weeks and a small queue to prove it",

@@ -16,10 +16,11 @@
 | D12 | R08, web call | Recap should name the fault; it said the line tested fine | No rule tying the recap to the line test result | Recap must match the latest line test | R09: pass |
 | D13 | R09, web call | "Connected good... not working" should mean still down; she briefly said the internet was working | Speech was split and misheard, and one part was read as success | Only a clear "it works now" counts as success; otherwise ask yes or no | Text chat, 23 Dec: pass. Voice pending |
 | D14 | R09, web call | Language changes should be silent; she announced each one | Bolna switch messages were filled in, and no rule chose the language | Switch messages blank; reply language chosen by word count | Text chat, 23 Dec: right language on all 7 turns, no announcement. Voice pending |
-| D15 | Text chat, two runs, 23 Dec | Recap, question and yes should come before any ticket; “हाँ, टिकट कर दो” alone was followed by a ticket number. The second run had the new ticket rule live | A request seems to be taken as permission (suspected) | Drafted: stricter ticket tool and wording. Not live | **Open, critical** |
-| D16 | R10, web call | Only returned facts; she said “Please check your email for the ticket update” | No rule named other channels (suspected) | Rule is live; fuller wording drafted | **Not retested by voice** |
+| D15 | Text chat, two runs, 23 Dec | Recap, question and yes should come before any ticket; “हाँ, टिकट कर दो” alone was followed by a ticket number. The second run had the new ticket rule live | A request seems to be taken as permission (suspected) | Stricter ticket tool and wording, live in v7 | Text chat, 2 runs: pass. **Voice pending** |
+| D16 | R10, web call | Only returned facts; she said “Please check your email for the ticket update” | No rule named other channels (suspected) | Rule is live; fuller wording live in v7 | Text chat: pass, “I can’t confirm an email update.” **Voice pending** |
 | D17 | R10, web call | Hindi should get Hindi; she stayed in English for several Hindi turns | Bolna's own switch chose the language first (suspected) | One bilingual mode, Hindi digits | Text chat: pass. **Not retested by voice** |
-| D18 | R10, web call | Full ticket number and time; the readback was cut off and the time was not repeated | Not isolated | Drafted. Not live | **Open** |
-| D19 | R10, web call | Recap should name the fault and end with the question; the fault was missing and the last question came alone | Not isolated | Drafted. Not live | **Open** |
+| D18 | R10, web call | Full ticket number and time; the readback was cut off and the time was not repeated | Not isolated | Live in v7 | **Voice pending** |
+| D19 | R10, web call | Recap should name the fault and end with the question; the fault was missing and the last question came alone | Not isolated | Live in v7 | Text chat: pass. **Voice pending** |
+| D20 | Text chat, v7, 23 Dec | One language per reply; one Hindi line, “करके बताइए”, appeared in an English chat | Example wording copied from the prompt (suspected) | None yet | **Open, minor** |
 
 Live defects are added after real calls. Failed runs stay in calls.csv.

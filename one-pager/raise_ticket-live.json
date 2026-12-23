@@ -1,0 +1,69 @@
+{
+  "name": "raise_ticket",
+  "description": "Only once for a verified caller after reading this exact proposal and receiving a fresh unambiguous yes. Never on a human request, refusal or ID repeat. Use recommended priority when available, otherwise P3.",
+  "pre_call_message": "One moment while I submit your request.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "recap_question": {
+        "type": "string",
+        "description": "Copy word for word the recap and ticket question from your own LAST message. If your last message was not the recap ending in 'Shall I raise a ticket for that?' or 'क्या मैं इसके लिए टिकट दर्ज करूँ?', do not call this tool: say the recap and ask now."
+      },
+      "caller_yes": {
+        "type": "string",
+        "description": "Copy word for word the caller's yes, spoken AFTER that question. A request such as 'raise a ticket' or 'हाँ, टिकट कर दो' made before the question is not a yes."
+      },
+      "mobile": {
+        "type": "string",
+        "description": "Caller's 10-digit mobile number."
+      },
+      "issue": {
+        "type": "string",
+        "description": "One of: no_internet, slow_speed, no_signal, billing, other.",
+        "enum": [
+          "no_internet",
+          "slow_speed",
+          "no_signal",
+          "billing",
+          "other"
+        ]
+      },
+      "priority": {
+        "type": "string",
+        "description": "P1, P2 or P3. Use the recommended_priority from run_line_test if there is one, else P3.",
+        "enum": [
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "summary": {
+        "type": "string",
+        "description": "One or two sentences: what the caller said and what was tried."
+      }
+    },
+    "required": [
+      "recap_question",
+      "caller_yes",
+      "mobile",
+      "issue",
+      "priority",
+      "summary"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "mobile": "%(mobile)s",
+      "issue": "%(issue)s",
+      "priority": "%(priority)s",
+      "summary": "%(summary)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/tickets",
+    "api_token": "Bearer <MESA_CLASS_KEY>",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}
