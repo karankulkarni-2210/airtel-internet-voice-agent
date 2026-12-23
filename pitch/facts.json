@@ -3,7 +3,10 @@
   "call_link": "",
   "recording_link": "",
   "log_link": "",
-  "stt": "", "llm": "", "tts": "",
+  "stt": "Bolna Syl",
+  "llm": "OpenAI gpt-5.4-mini",
+  "tts": "ElevenLabs Turbo v2.5, Anika",
   "transfer": "",
-  "evidence_bad": "", "evidence_good": ""
+  "evidence_bad": "",
+  "evidence_good": ""
 }
