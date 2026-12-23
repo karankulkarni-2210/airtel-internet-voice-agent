@@ -10,5 +10,7 @@
 | D6 | R03, web call | Asked for "somebody else" in Hindi; expected a language switch, got three promises to connect a person and about 23 s of silence | Prompt read it as a human handoff; Bolna's switch message said "Let me connect you with" | Language requests are not handoffs; new switch messages; no connection promise without a Transfer Call tool | Pending |
 | D7 | R03, web call | Expected one calm female voice; English was a male voice, too fast and loud | English voice was set to "Sheps Rocky" | Anika (Gentle Medical Support) for English; both voices at speed 0.9, stability 0.75 | Karan by ear, 23 Dec: calm. No call ID recorded yet |
 | D8 | R03, web call | Expected a clean line; heard background noise | Ambient noise was set to office-ambience | Set to None | Pending |
+| D9 | R04, R05 | Expected the female voice; a man answered | Newer settings were overwritten by older ones, most likely from a stale Safari tab | Settings restored; reload Safari after every change and never save there | Pending |
+| D10 | R06, R07 | Call should continue after the greeting; it dropped after 11 s | Bolna's Syl speech service had a connection error | Hindi speech to text moved to Deepgram nova-3 | Pending |
 
 Live defects are added after real calls. Failed runs stay in calls.csv.
