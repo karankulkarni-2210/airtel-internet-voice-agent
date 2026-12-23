@@ -14,6 +14,7 @@
 | D10 | R06, R07 | Call should continue after the greeting; it dropped after 11 s | Bolna's Syl speech service had a connection error | Hindi speech to text moved to Deepgram nova-3 | R08: pass, call stayed connected |
 | D11 | R08, web call | Ticket number should be clear; digits were spoken in another language | Bare numerals sent one at a time to a multilingual voice | Digits always written as English words | R09: pass |
 | D12 | R08, web call | Recap should name the fault; it said the line tested fine | No rule tying the recap to the line test result | Recap must match the latest line test | R09: pass |
-| D13 | R09, web call | "Connected good... not working" should mean still down; she briefly said the internet was working | Speech was split and misheard, and one part was read as success | Not changed, to keep the passing version live. Next: only a clear "it works now" counts as success | Open |
+| D13 | R09, web call | "Connected good... not working" should mean still down; she briefly said the internet was working | Speech was split and misheard, and one part was read as success | Only a clear "it works now" counts as success; otherwise ask yes or no | Text chat, 23 Dec: pass. Voice pending |
+| D14 | R09, web call | Language changes should be silent; she announced each one | Bolna switch messages were filled in, and no rule chose the language | Switch messages blank; reply language chosen by word count | Text chat, 23 Dec: right language on all 7 turns, no announcement. Voice pending |
 
 Live defects are added after real calls. Failed runs stay in calls.csv.
