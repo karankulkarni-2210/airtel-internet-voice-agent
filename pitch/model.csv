@@ -1,0 +1,8 @@
+input,value,unit,basis
+monthly_calls,10000,support calls per month,estimate
+eligible_share,0.20,share about no internet,estimate
+human_cost,40,INR per call,estimate
+minutes,3,minutes per AI call,estimate
+ai_rate,4,INR per minute all-in,estimate; Bolna docs list USD 0.04-0.06 per minute (read 22 Dec 2026)
+fixed,4000,INR per month for review and upkeep,estimate
+setup,28000,INR one time,estimate
