@@ -11,9 +11,9 @@
 | 7 | Web Call: T01, then T12 | One raise_ticket; spoken ID matches the response |
 | 8 | Share link: open in a private window and finish a call | Works while signed out |
 
-**Values in use:** LLM OpenAI gpt-5.4-mini (low verbosity, low reasoning effort, 250 tokens). Speech to text Bolna Syl. Voice ElevenLabs Turbo v2.5, Anika. Hindi default plus English, switching when requested or auto detected. Bolna shows $0.06 a minute. Max call 600 s; silence hangup 20 s, so the cable check has time.
+**Values in use:** LLM OpenAI gpt-5.4-mini (low verbosity, low reasoning effort, 250 tokens). Speech to text Bolna Syl (Hindi) and Deepgram nova-3 (English). Voice ElevenLabs Turbo v2.5, Anika. Hindi default plus English, switching when requested or auto detected. Bolna shows $0.06 a minute. Max call 600 s; "Are you still there?" after 15 s of silence; hangup after 30 s, so the cable check has time.
 
 **If replies are slow:** the prompt is about 1,040 words. Read LLM first-token time in Call History before cutting anything.
-**If it cuts you off while you say digits:** raise Linear delay in small steps from 300 ms. Syl ignores endpointing.
+**If it cuts you off while you say digits:** raise Endpointing in small steps from 400 ms (English). Syl (Hindi) ignores endpointing, so raise Linear delay from 300 ms there.
 **T10:** duplicate the agent and put a made-up key in the copy only. **T09:** no slow record exists, so note the real tool time and say that a forced delay was not tested.
 **Transfer:** a web call may not be able to connect a transfer. Log "asked for", "started" and "connected" separately.

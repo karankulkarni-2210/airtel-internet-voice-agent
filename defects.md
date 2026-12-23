@@ -3,5 +3,9 @@
 | # | Found in | Expected vs observed | Cause | Fix | Retest |
 |---|---|---|---|---|---|
 | D1 | Local test | 12 case rows read; 14 found | The test's filter also matched other table rows | Match T0 and T1 rows only | Local suite passes |
+| D2 | Bolna text chat, 23 Dec | Told the internet was down; expected a request for the mobile number, got "Is the internet working now?" | A sample question sat in the prompt with no context | Moved it to the self-fix step and stated the first reply | Text chat, 23 Dec: pass |
+| D3 | Bolna text chat, 23 Dec | Expected "You checked the cable"; got "I checked the cable" | The recap rule did not say who is speaking | Recap must use "you" | Text chat, 23 Dec: pass |
+| D4 | Bolna text chat, 23 Dec | "Yes, 3388" should confirm the number and give the digits; the agent asked for the digits again | No rule for details given together | Use details given early; never ask twice | Text chat, 23 Dec: pass |
+| D5 | Bolna text chat, 23 Dec | "91000" then "00204" should be joined; the agent asked for the full number twice | "Clarify malformed input" overruled the new pause rule | A short number is a first part: say "Go on" and join | Text chat, 23 Dec: pass |
 
 Live defects are added after real calls. Failed runs stay in calls.csv.
