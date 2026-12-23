@@ -1,1 +1,4 @@
 run,case,release,channel,events,latency_ms,result,evidence,reviewer,notes
+R01,T01,v1,web,silence,NA,BLOCKED,7bc67,Claude from Bolna log,No caller speech reached Bolna in Chrome with EarPods; ended on inactivity after 49 s
+R02,T01,v1,web,garbled,NA,BLOCKED,39361,Claude from Bolna log,Chrome with EarPods; speech transcribed as fragments so no number was captured; 2 min 48 s
+R03,T01,v1,web,verified clear fault tried unresolved human recap yes post created id sla repeat,NA,FAIL,22a40dc1-fcd0-43c5-aa5f-886004c9c46b,Karan by ear; Claude from Bolna log,Safari; ticket created after a clear yes and ID repeated correctly; failed because a language request was treated as a human handoff; also a male English voice and office background noise

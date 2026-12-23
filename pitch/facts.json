@@ -5,7 +5,7 @@
   "log_link": "",
   "stt": "Bolna Syl (Hindi), Deepgram nova-3 (English)",
   "llm": "OpenAI gpt-5.4-mini",
-  "tts": "ElevenLabs Turbo v2.5, Anika",
+  "tts": "ElevenLabs Turbo v2.5, Anika (female, both languages)",
   "transfer": "",
   "evidence_bad": "",
   "evidence_good": ""
