@@ -6,3 +6,4 @@ R04,T01,v1,web,unscored,NA,BLOCKED,8d77d757-19b4-4cec-acc0-0ff845b36be9,Karan by
 R05,T01,v1,web,unscored,NA,BLOCKED,4de02ea7-64de-4d4f-96a9-c48757aca238,Karan by ear,51 s; same overwritten settings; transcript not reviewed
 R06,T01,v2,web,sttdown,NA,BLOCKED,42b8918f-c894-4e63-83a3-bb2cf5f2791c,Claude from Bolna log,11 s; ended by Bolna with Transcription error
 R07,T01,v2,web,sttdown,NA,BLOCKED,bc4d74bc-1ad6-4c75-8e0e-0f042b497d2c,Claude from Bolna log,11 s; Syl speech recognition connection error at 0.3 s
+R08,T01,v2,web,verified clear fault tried unresolved recap yes post created id sla repeat,NA,FAIL,5e11dd01-339f-437c-bee5-fbb64829daf7,Karan by ear; Claude from Bolna log,"2 min 22 s; full flow completed; failed because the recap said the line tested fine after a fault, and the ticket digits were spoken in another language"

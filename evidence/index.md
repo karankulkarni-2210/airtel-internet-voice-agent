@@ -10,5 +10,6 @@ Every row comes from a real Bolna web call. Release v1 is the agent before the v
 | R05 | T01 | 4de02ea7-64de-4d4f-96a9-c48757aca238 | See notes | Full flow | 51 s; same overwritten settings; transcript not reviewed | Not reviewed | - | - | - | BLOCKED | No |
 | R06 | T01 | 42b8918f-c894-4e63-83a3-bb2cf5f2791c | Nothing captured | Full flow | 11 s; ended by Bolna with Transcription error | None | - | - | - | BLOCKED: speech service | No |
 | R07 | T01 | bc4d74bc-1ad6-4c75-8e0e-0f042b497d2c | Nothing captured | Full flow | 11 s; Syl speech recognition connection error at 0.3 s | None | - | - | - | BLOCKED: speech service | No |
+| R08 | T01 | 5e11dd01-339f-437c-bee5-fbb64829daf7 | Hindi greeting, asked for English, cable checked, yes to ticket, asked for the number again | Correct recap, ticket after yes, clear ticket number | Switched to English, ticket after a clear yes; recap wrongly said the line tested fine; digits spoken in another language | verify_account, check_outage, run_line_test, raise_ticket (all 200) | Before 1:30.8 | After 1:30.8 | Not measured by this definition | FAIL: wrong recap and unclear ticket digits | Yes: ticket ID and 24 hours |
 
 **Wait** = end of the caller's speech to the agent's first word, on the first verification turn. Use the same measure for every call.
